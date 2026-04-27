@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --radius-lg: 18px;
+    --shadow-elev-1: 0 1px 0 rgba(255,255,255,0.06) inset, 0 14px 40px rgba(0,0,0,0.35);
+    --shadow-elev-2: 0 1px 0 rgba(255,255,255,0.07) inset, 0 24px 70px rgba(0,0,0,0.45);
+    --glass-bg: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.10);
+    --focus-ring: 0 0 0 4px rgba(34,211,238,0.20);
+
+    --background: 210 33% 98%;
+    --foreground: 222 35% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 35% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 35% 10%;
+    --primary: 189 86% 38%;
+    --primary-foreground: 210 33% 98%;
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 222 35% 10%;
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 16% 38%;
+    --accent: 165 72% 32%;
+    --accent-foreground: 210 33% 98%;
+    --destructive: 6 78% 46%;
+    --destructive-foreground: 210 33% 98%;
+    --border: 214 18% 86%;
+    --input: 214 18% 86%;
+    --ring: 189 86% 38%;
+    --chart-1: 189 86% 56%;
+    --chart-2: 165 72% 45%;
+    --chart-3: 38 92% 55%;
+    --chart-4: 6 78% 54%;
+    --chart-5: 280 65% 60%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 189 86% 38%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 210 20% 94%;
+    --sidebar-accent-foreground: 240 5.3% 26.1%;
+    --sidebar-border: 214 18% 86%;
+    --sidebar-ring: 189 86% 38%;
+  }
+
+  .dark {
+    --background: 222 27% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 27% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 27% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 189 86% 56%;
+    --primary-foreground: 222 27% 10%;
+    --secondary: 220 18% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 18% 14%;
+    --muted-foreground: 215 16% 70%;
+    --accent: 165 72% 45%;
+    --accent-foreground: 222 27% 10%;
+    --destructive: 6 78% 54%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 16% 20%;
+    --input: 220 16% 20%;
+    --ring: 189 86% 56%;
+    --chart-1: 189 86% 56%;
+    --chart-2: 165 72% 45%;
+    --chart-3: 38 92% 55%;
+    --chart-4: 6 78% 54%;
+    --chart-5: 280 65% 60%;
+    --sidebar-background: 222 27% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 189 86% 56%;
+    --sidebar-primary-foreground: 222 27% 10%;
+    --sidebar-accent: 220 18% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 16% 20%;
+    --sidebar-ring: 189 86% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+
+/* Progress bar animation - starts from 0% to target width */
+@keyframes progressFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: var(--target-width);
+  }
+}
+
+.animate-progress-fill {
+  animation: progressFill 1.5s ease-out forwards;
+}
+
+/* ═══════════ Glass Slide Toggle (Modern UI switch) ═══════════
+   Works in light & dark themes. Sliding knob with icons.
+*/
+.glass-toggle {
+  --gt-w: 58px;
+  --gt-h: 28px;
+  --gt-pad: 3px;
+  --gt-knob: calc(var(--gt-h) - var(--gt-pad) * 2);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: var(--gt-w);
+  height: var(--gt-h);
+  padding: var(--gt-pad);
+  border-radius: 999px;
+  cursor: pointer;
+  background: linear-gradient(
+    180deg,
+    rgba(148, 163, 184, 0.28) 0%,
+    rgba(100, 116, 139, 0.22) 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.35),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.dark .glass-toggle {
+  background: linear-gradient(
+    180deg,
+    rgba(148, 163, 184, 0.18) 0%,
+    rgba(51, 65, 85, 0.35) 100%
+  );
+  border-color: rgba(148, 163, 184, 0.35);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.glass-toggle[data-active="true"] {
+  background: linear-gradient(
+    180deg,
+    rgba(168, 85, 247, 0.45) 0%,
+    rgba(99, 102, 241, 0.45) 55%,
+    rgba(34, 211, 238, 0.45) 100%
+  );
+  border-color: rgba(168, 85, 247, 0.7);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 3px rgba(88, 28, 135, 0.35),
+    0 0 18px rgba(168, 85, 247, 0.45);
+}
+.glass-toggle:hover {
+  filter: brightness(1.06);
+}
+
+.glass-toggle-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  user-select: none;
+}
+.glass-toggle-label {
+  transition: opacity 220ms ease, color 220ms ease;
+  line-height: 1;
+}
+.glass-toggle-label--on {
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(168, 85, 247, 0.65);
+  opacity: 0;
+}
+.glass-toggle-label--off {
+  color: rgba(71, 85, 105, 0.72);
+  opacity: 1;
+}
+.dark .glass-toggle-label--off {
+  color: rgba(203, 213, 225, 0.7);
+}
+.glass-toggle[data-active="true"] .glass-toggle-label--on  { opacity: 1; }
+.glass-toggle[data-active="true"] .glass-toggle-label--off { opacity: 0; }
+
+.glass-toggle-knob {
+  position: relative;
+  z-index: 2;
+  width: var(--gt-knob);
+  height: var(--gt-knob);
+  border-radius: 999px;
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #f1f5f9 55%,
+    #cbd5e1 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px rgba(71, 85, 105, 0.35),
+    0 2px 4px rgba(15, 23, 42, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  transform: translateX(0);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              color 220ms ease,
+              box-shadow 260ms ease;
+  will-change: transform;
+}
+.glass-toggle[data-active="true"] .glass-toggle-knob {
+  transform: translateX(calc(var(--gt-w) - var(--gt-knob) - var(--gt-pad) * 2));
+  color: #7c3aed;
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px rgba(168, 85, 247, 0.25),
+    0 2px 8px rgba(168, 85, 247, 0.5);
+}
+/* Subtle vertical shine line on the knob (glass highlight) */
+.glass-toggle-knob::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 18%;
+  width: 18%;
+  height: 55%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Focus-visible */
+.glass-toggle:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.35),
+    0 0 0 3px rgba(168, 85, 247, 0.35);
+}
+
