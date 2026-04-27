@@ -1,0 +1,80 @@
+/* Speed gauge animations */
+@keyframes gaugeStrokeDraw {
+  from { stroke-dashoffset: var(--circumference); }
+  to { stroke-dashoffset: var(--target-offset); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+.animation-delay-500 { animation-delay: 500ms; }
+
+/* Glass card effect */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.18'/></svg>");
+  mix-blend-mode: overlay;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Globe container */
+.globe-container canvas {
+  border-radius: var(--radius-lg);
+}
+
+/* Speed test active state */
+.speed-testing .gauge-arc {
+  transition: stroke-dashoffset 0.3s ease-out;
+}
+
+/* Theme transition */
+.dark body,
+body {
+  transition-property: background-color, color;
+  transition-duration: 300ms;
+  transition-timing-function: ease-in-out;
+}
+
+/* Hero gradient overlay */
+.hero-gradient {
+  background: radial-gradient(800px 400px at 20% 0%, rgba(34,211,238,0.18), transparent 60%),
+              radial-gradient(700px 420px at 80% 10%, rgba(52,211,153,0.14), transparent 55%);
+}
+
+.dark .hero-gradient {
+  background: radial-gradient(800px 400px at 20% 0%, rgba(34,211,238,0.12), transparent 60%),
+              radial-gradient(700px 420px at 80% 10%, rgba(52,211,153,0.08), transparent 55%);
+}
