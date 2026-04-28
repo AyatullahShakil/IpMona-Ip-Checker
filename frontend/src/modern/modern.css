@@ -1,0 +1,304 @@
+/* ═══════════════════════════════════════════════════════════════
+   MODERN MODE — Aurora Glassmorphism + Liquid Metallic Reskin
+   Active when <html> (or root) has class `modern-mode`.
+   ═══════════════════════════════════════════════════════════════ */
+
+.modern-mode {
+  --mm-bg: #04040c;
+  --mm-bg-2: #0a0618;
+  --mm-glass-bg: rgba(255, 255, 255, 0.045);
+  --mm-glass-border: rgba(255, 255, 255, 0.09);
+  --mm-glass-strong: rgba(255, 255, 255, 0.08);
+  --mm-violet: #a855f7;
+  --mm-cyan: #22d3ee;
+  --mm-rose: #f43f5e;
+  --mm-emerald: #10b981;
+  --mm-amber: #f59e0b;
+  --mm-text: #e5e7ff;
+  --mm-text-dim: rgba(229, 231, 255, 0.68);
+  --mm-text-mute: rgba(229, 231, 255, 0.42);
+  background: var(--mm-bg) !important;
+  color: var(--mm-text);
+}
+
+/* hide default hero-gradient overlay when modern */
+.modern-mode .hero-gradient,
+.modern-mode .noise-overlay::before { display: none !important; }
+
+/* ───────────── Aurora background layers ───────────── */
+.modern-aurora-base {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(168, 85, 247, 0.18), transparent 55%),
+    radial-gradient(ellipse at 85% 10%, rgba(34, 211, 238, 0.14), transparent 50%),
+    radial-gradient(ellipse at 50% 110%, rgba(244, 63, 94, 0.12), transparent 55%),
+    linear-gradient(180deg, #04040c 0%, #0a0618 50%, #04040c 100%);
+}
+.modern-aurora-blob {
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: auroraFloat 26s ease-in-out infinite;
+}
+.modern-aurora-blob--violet {
+  width: 540px; height: 540px;
+  top: -180px; left: -120px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.7), rgba(168, 85, 247, 0) 70%);
+}
+.modern-aurora-blob--cyan {
+  width: 480px; height: 480px;
+  top: -80px; right: -120px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.6), rgba(34, 211, 238, 0) 70%);
+  animation-delay: -6s;
+}
+.modern-aurora-blob--rose {
+  width: 520px; height: 520px;
+  bottom: -200px; left: 10%;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.55), rgba(244, 63, 94, 0) 70%);
+  animation-delay: -12s;
+}
+.modern-aurora-blob--emerald {
+  width: 460px; height: 460px;
+  bottom: -150px; right: 5%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.45), rgba(16, 185, 129, 0) 70%);
+  animation-delay: -18s;
+}
+@keyframes auroraFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(40px, -30px) scale(1.08); }
+  66%      { transform: translate(-30px, 40px) scale(0.94); }
+}
+.modern-aurora-grid {
+  background-image:
+    linear-gradient(rgba(168, 85, 247, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+.modern-aurora-vignette {
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(4, 4, 12, 0.55) 100%);
+}
+
+/* ───────────── Glass cards (universal override) ───────────── */
+.modern-mode [class*="bg-card/"],
+.modern-mode .bg-card\/40,
+.modern-mode .bg-card\/30 {
+  background: var(--mm-glass-bg) !important;
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-color: var(--mm-glass-border) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 12px 40px -12px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(168, 85, 247, 0.04) inset;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Iridescent top border glow on cards */
+.modern-mode [class*="rounded-lg"][class*="border"][class*="bg-card"]::before,
+.modern-mode [class*="rounded-"][class*="backdrop-blur"][class*="bg-card"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.5),
+    rgba(34, 211, 238, 0.35) 40%,
+    rgba(244, 63, 94, 0.3) 75%,
+    rgba(16, 185, 129, 0.3)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 400ms ease;
+}
+.modern-mode [class*="rounded-lg"][class*="bg-card"]:hover::before {
+  opacity: 1;
+}
+
+/* Header */
+.modern-mode header.sticky {
+  background: rgba(6, 4, 20, 0.55) !important;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.18) !important;
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 1px 24px rgba(168, 85, 247, 0.08);
+}
+
+/* Tabs list */
+.modern-mode [role="tablist"] {
+  background: var(--mm-glass-bg) !important;
+  border: 1px solid var(--mm-glass-border) !important;
+  backdrop-filter: blur(22px);
+}
+.modern-mode [role="tab"][data-state="active"] {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(34, 211, 238, 0.2)) !important;
+  color: var(--mm-text) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(168, 85, 247, 0.35),
+    0 0 20px rgba(168, 85, 247, 0.2);
+}
+
+/* Inputs */
+.modern-mode input[type="text"] {
+  background: rgba(4, 4, 12, 0.55) !important;
+  border: 1px solid rgba(168, 85, 247, 0.28) !important;
+  color: var(--mm-text) !important;
+}
+.modern-mode input[type="text"]:focus {
+  border-color: var(--mm-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+}
+
+/* Primary buttons — liquid metallic */
+.modern-mode button[type="submit"],
+.modern-mode .bg-primary {
+  background: linear-gradient(135deg, #a855f7 0%, #6366f1 35%, #22d3ee 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 8px 24px -6px rgba(168, 85, 247, 0.55);
+}
+.modern-mode button[type="submit"]:hover,
+.modern-mode .bg-primary:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* Iridescent text (for IP number, score, headings) */
+.modern-mode [data-testid="detected-ip-value"] {
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #e9d5ff 20%,
+    #22d3ee 40%,
+    #a5b4fc 60%,
+    #f9a8d4 80%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  animation: iridescentShift 6s linear infinite;
+  filter: drop-shadow(0 2px 12px rgba(168, 85, 247, 0.35));
+}
+@keyframes iridescentShift {
+  to { background-position: 200% center; }
+}
+
+/* Section heading accent bars */
+.modern-mode .bg-primary.w-1.h-6 {
+  background: linear-gradient(180deg, #a855f7, #22d3ee) !important;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.6);
+  width: 3px !important;
+}
+
+/* Badges */
+.modern-mode [data-testid="connection-type-badge"],
+.modern-mode [data-testid="vpn-badge"],
+.modern-mode [data-testid="speedtest-isp-name"] {
+  background: rgba(168, 85, 247, 0.12) !important;
+  border: 1px solid rgba(168, 85, 247, 0.3) !important;
+  color: var(--mm-text) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Muted text */
+.modern-mode .text-muted-foreground { color: var(--mm-text-dim) !important; }
+
+/* Separators / borders */
+.modern-mode [class*="border-border"] {
+  border-color: rgba(168, 85, 247, 0.16) !important;
+}
+
+/* Toggle glass-toggle in Modern mode — slightly amped glow */
+.modern-mode .glass-toggle[data-active="true"] {
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 3px rgba(88, 28, 135, 0.35),
+    0 0 26px rgba(168, 85, 247, 0.55);
+}
+
+/* 3D globe wrapper */
+.modern-globe-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.modern-globe-wrapper canvas {
+  display: block;
+}
+
+/* Entrance fade-up for sections */
+.modern-mode main > * {
+  animation: modernFadeUp 720ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.modern-mode main > *:nth-child(1) { animation-delay: 0ms; }
+.modern-mode main > *:nth-child(2) { animation-delay: 80ms; }
+.modern-mode main > *:nth-child(3) { animation-delay: 160ms; }
+.modern-mode main > *:nth-child(4) { animation-delay: 240ms; }
+.modern-mode main > *:nth-child(5) { animation-delay: 320ms; }
+.modern-mode main > *:nth-child(6) { animation-delay: 400ms; }
+@keyframes modernFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar refinement */
+.modern-mode ::-webkit-scrollbar { width: 10px; height: 10px; }
+.modern-mode ::-webkit-scrollbar-track { background: rgba(4, 4, 12, 0.6); }
+.modern-mode ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.5), rgba(34, 211, 238, 0.5));
+  border-radius: 10px;
+}
+.modern-mode ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.8), rgba(34, 211, 238, 0.8));
+}
+
+/* Selection color */
+.modern-mode ::selection {
+  background: rgba(168, 85, 247, 0.4);
+  color: #ffffff;
+}
+
+/* Progress bar & score visuals — keep bright glow */
+.modern-mode [class*="progressFill"],
+.modern-mode [style*="progressFill"] {
+  filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.55));
+}
+
+/* Hero card in modern mode gets enhanced glow */
+.modern-mode .modern-hero-card {
+  background: rgba(10, 6, 24, 0.35) !important;
+  border: 1px solid rgba(168, 85, 247, 0.25) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 24px 60px -20px rgba(168, 85, 247, 0.35),
+    0 0 120px -30px rgba(34, 211, 238, 0.2);
+}
+
+/* Modern hero 3D globe container */
+.modern-hero-globe {
+  width: 320px;
+  height: 240px;
+  position: relative;
+}
+@media (max-width: 1023px) {
+  .modern-hero-globe { width: 100%; max-width: 320px; height: 220px; margin: 0 auto; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .modern-mode * { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; }
+}
