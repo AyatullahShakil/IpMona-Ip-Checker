@@ -36,19 +36,46 @@ function App() {
   const [sunriseSunset, setSunriseSunset] = useState(null);
 
   // Toggle modern UI mode + persist
+  // Key UX rule: whenever Modern UI is being turned ON while the site is in
+  // light mode, dark mode is force-applied FIRST (synchronously on the DOM)
+  // so the user never sees a light→dark flash mid-transition.
   const toggleModern = useCallback(() => {
     setIsModern((prev) => {
       const next = !prev;
+      const root = document.documentElement;
+
+      if (next) {
+        // 1) Force dark BEFORE adding modern-mode class → single repaint, no flash
+        if (!root.classList.contains("dark")) {
+          root.classList.add("dark");
+          try { localStorage.setItem("theme", "dark"); } catch { /* ignore */ }
+          setIsDark(true);
+        }
+        root.classList.add("modern-mode");
+      } else {
+        root.classList.remove("modern-mode");
+      }
+
       try { localStorage.setItem("vc_modern_mode", next ? "1" : "0"); } catch { /* ignore */ }
       return next;
     });
   }, []);
 
-  // Apply/remove `modern-mode` class on <html>
+  // Apply/remove `modern-mode` class on <html> (safety net for initial mount
+  // or any external state change). Also ensures dark mode is active whenever
+  // modern mode is active.
   useEffect(() => {
     const root = document.documentElement;
-    if (isModern) root.classList.add("modern-mode");
-    else root.classList.remove("modern-mode");
+    if (isModern) {
+      if (!root.classList.contains("dark")) {
+        root.classList.add("dark");
+        try { localStorage.setItem("theme", "dark"); } catch { /* ignore */ }
+        setIsDark(true);
+      }
+      root.classList.add("modern-mode");
+    } else {
+      root.classList.remove("modern-mode");
+    }
     return () => root.classList.remove("modern-mode");
   }, [isModern]);
 
