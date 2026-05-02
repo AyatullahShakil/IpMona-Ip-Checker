@@ -1,4 +1,4 @@
-import { Search, Wifi, Moon, Sun, ScanLine, Check, X } from "lucide-react";
+import { Search, Moon, Sun, ScanLine, Check, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,17 +26,27 @@ export const Header = ({ isDark, toggleTheme, searchIp, setSearchIp, onSearch, s
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
           {/* Logo / Brand */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">
-              <Wifi className="w-4 h-4 text-primary" />
-            </div>
-            <span
-              className="text-lg font-semibold tracking-tight hidden sm:block"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              IpMona
-            </span>
-          </div>
+          <a
+            href="/"
+            className="flex items-center shrink-0 select-none"
+            data-testid="brand-logo"
+            aria-label="IpMona — Home"
+          >
+            {/* Mobile: globe-only icon */}
+            <img
+              src="/ipmona-icon.png"
+              alt="IpMona"
+              className="h-10 w-auto sm:hidden drop-shadow-[0_0_12px_rgba(99,102,241,0.4)]"
+              draggable={false}
+            />
+            {/* Tablet & Desktop: full wordmark logo */}
+            <img
+              src="/ipmona-logo.png"
+              alt="IpMona"
+              className="hidden sm:block h-12 lg:h-14 w-auto drop-shadow-[0_0_16px_rgba(99,102,241,0.4)]"
+              draggable={false}
+            />
+          </a>
 
           {/* IP Lookup Command Bar */}
           <form

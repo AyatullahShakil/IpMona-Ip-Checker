@@ -1,5 +1,3 @@
-import { Wifi } from "lucide-react";
-
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -8,17 +6,18 @@ export const Footer = () => {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Brand */}
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-primary/20 flex items-center justify-center">
-              <Wifi className="w-3 h-3 text-primary" />
-            </div>
-            <span
-              className="text-sm font-semibold tracking-tight"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              IpMona
-            </span>
-          </div>
+          <a
+            href="/"
+            className="flex items-center select-none"
+            aria-label="IpMona — Home"
+          >
+            <img
+              src="/ipmona-logo.png"
+              alt="IpMona"
+              className="h-9 sm:h-10 w-auto drop-shadow-[0_0_10px_rgba(99,102,241,0.3)]"
+              draggable={false}
+            />
+          </a>
 
           {/* Copyright */}
           <p className="text-xs text-muted-foreground text-center">
